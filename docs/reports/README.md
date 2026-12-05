@@ -2,8 +2,6 @@
 
 ## Final Version 2 submission
 
-- [Presentation with embedded voiceover](STEM-Pathways-Version-2-Narrated.pptx)
-- [Narrated video walkthrough](STEM-Pathways-Version-2-Walkthrough.mp4)
 - [Version 2 enhancements and future recommendations](Version-2-Enhancements-and-Recommendations.docx)
 
 ## Earlier project and role reports
