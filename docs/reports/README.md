@@ -2,6 +2,9 @@
 
 ## Final Version 2 submission
 
+- [Final presentation slides (PowerPoint)](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/releases/download/v2-presentation/STEM-Pathways-Version-2.pptx)
+- [Recorded walkthrough with audio (MP4)](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/releases/download/v2-presentation/STEM.Pathway.Dashboard.Presentation.Audio.mp4)
+
 - [Version 2 enhancements and future recommendations](Version-2-Enhancements-and-Recommendations.docx)
 
 ## Earlier project and role reports
