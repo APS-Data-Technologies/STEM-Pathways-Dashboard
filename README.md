@@ -1,54 +1,59 @@
 # STEM Pathways Dashboard
 
-An Illinois STEM degree explorer for counselors, college advisors and education leaders. It turns public NCES IPEDS completions into field trends, institution profiles and comparisons. The app uses React, Vite and Recharts with a reproducible Python pipeline. It has no accounts, student records or database.
+Counselors, college advisors and education leaders can use this dashboard to explore STEM degrees awarded by Illinois colleges. It helps an advisor find colleges in a student’s field, compare degrees at one institution and share a shortlist for a follow-up conversation.
 
-**Stage: Validation and Handover.** The release candidate is deployed. The code and deliverables are published on the integration branch `feature/stem-dashboard`. Teammate approval, sponsor scope acceptance and final ownership handover are tracked separately in the [acceptance ledger](docs/progress.md). A release candidate is not a claim that the team has held its demo or approved the release.
+**[Open the live Version 2 dashboard](https://stem-pathways-dashboard.vercel.app/) · [Open the data cleaning notebook in Google Colab](https://colab.research.google.com/github/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/1cccfa9824591d6fc0a63ca69856d1b9f9f8e579/notebooks/clean_ipeds.ipynb)**
 
-- [Open the dashboard](https://stem-pathways-dashboard.vercel.app/)
-- [User guide](docs/user-guide.md) · [Five questions and checked answers](docs/demo-answers.md)
-- [Team and role reports](docs/reports/README.md) · [Deliverables index](docs/deliverables.md)
-- [Validation evidence](docs/qa/results.md) · [Data contract](docs/data-plan-and-contract.md)
-- [Cleaning notebook](notebooks/clean_ipeds.ipynb) · [Open in Colab](https://colab.research.google.com/github/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/feature/stem-dashboard/notebooks/clean_ipeds.ipynb)
-- [Existing Figma wireframes](https://www.figma.com/design/Rxr9Zc3exDhzLhv19xAPYd) · [Design and interaction notes](docs/design.md)
+## Final submission
 
-![Dashboard overview](docs/qa/stem-overview.jpg)
-
-## What people can do
-
-Use **Overview** for annual awards, field and degree-level totals, leading institutions and a short summary of the current selection. **STEM fields** ranks endpoint growth and lets users sort by growth, total or name. **Institutions** searches the historical directory and shows one college's profile. **Compare** puts up to three institutions beside one another. **Map** plots institutions with matching awards using their directory coordinates. **About the data** explains the counting rules and limits.
-
-Field, degree level, start/end award years, city and institution control work together. Quick-start buttons show the latest computer science bachelor's awards or a period beginning with CIP 2020. Users can share the current selection, download its CSV, print an advising brief and open exact-value chart tables. Missing records remain distinct from reported zero counts.
-
-City and control use each award year's directory. Map coordinates use the latest directory record in the snapshot. Institution comparisons describe award volume, not program quality or admission chances.
-
-## Data snapshot
-
-| Item | Coverage |
+| Material | What it contains |
 |---|---|
-| Region | Illinois |
-| Award years | 2016–2023, eight verified revised Completions members |
-| STEM families | 11, 14, 15, 26, 27, 40 |
-| Degrees | Associate, bachelor's, master's |
-| Aggregate records | 3,808 |
-| Degrees awarded | 187,386 |
-| Directory institutions | 328 historical institutions; 123 with positive scoped awards |
-| Counting | First majors, six-digit CIP detail, CTOTALT; no subtotal double counting |
+| [Version 2 enhancements and recommendations](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c6ec97310a0e28b9c7472ced5e3333ea669f2df6/docs/reports/Version-2-Enhancements-and-Recommendations.docx) | A one-page summary of the chart, filter and data changes, graph design references and two recommended improvements. |
+| [Final presentation with voiceover](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c6ec97310a0e28b9c7472ced5e3333ea669f2df6/docs/reports/STEM-Pathways-Version-2-Narrated.pptx) | Seven narrated slides that follow a counselor’s advising question through the dashboard. Download and open in PowerPoint Slide Show to hear the narration. |
+| [Watch or download the walkthrough](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c6ec97310a0e28b9c7472ced5e3333ea669f2df6/docs/reports/STEM-Pathways-Version-2-Walkthrough.mp4) | The same presentation as a 3-minute-5-second video with audio. |
+| [Cleaning notebook on GitHub](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/1cccfa9824591d6fc0a63ca69856d1b9f9f8e579/notebooks/clean_ipeds.ipynb) | The executed notebook with the cleaning steps, row counts and verification results. |
 
-All six JSON/CSV exports are below 2 MB each. The official CIP crosswalk review found two moves within family 15 and none across the selected family boundaries. The app retains a classification-change warning. Region, STEM definition and final-release window still need the sponsor's acceptance. The current 2024 download contains no revised member; its absence alone does not prove provisional status. See the [release review](docs/data-release-review.md).
+## How to use the dashboard
+
+The dashboard opens on **Overview** with the five most recent award years, 2021–2025. Select **Show full history** to extend the view to 2016–2025. STEM field, degree level, city and institution control each accept multiple choices. The year selectors set a continuous period.
+
+| Advising question | Where to look |
+|---|---|
+| How have Illinois STEM awards changed over time? | **Overview** shows annual counts and the change between endpoints. Switch between **Fit to selected values** and **Start at zero**, or open the exact-value table. |
+| Which STEM fields grew fastest over a selected period? | **STEM fields** shows growth between the selected start and end years. A single year has no growth rate. |
+| How do associate, bachelor’s and master’s awards compare? | Use the degree-level chart on **Overview**, or select multiple levels on **Institutions** to compare them within one college. |
+| Which colleges award the most degrees in a field? | Filter **Overview** by field, then read **Share of degrees awarded**. Selecting a named college opens its profile. **Compare** puts up to three colleges side by side. |
+| What does a particular college’s STEM profile look like? | Search by name on **Institutions** for its trend, field mix and field-by-degree table. **Map** locates colleges with matching awards. |
+
+**Try a comparison.** On **Institutions**, choose **University of Illinois Chicago**, select computing and engineering, and check bachelor’s and master’s for 2021–2025. The table shows 2,517 computing bachelor’s awards and 2,745 engineering bachelor’s awards, with the master’s counts alongside. Use **Copy selection link** to reopen that view, **Download matching CSV** for the underlying rows or **Print advising brief** for a meeting.
+
+## Data sources and scope
+
+The [NCES IPEDS Data Center](https://nces.ed.gov/ipeds/use-the-data) supplies annual **Completions** and **Institutional Directory** files. The pipeline joins records by institution ID (UNITID) and award year. The [source manifest](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c6ec97310a0e28b9c7472ced5e3333ea669f2df6/data/source-manifest.json) records the 20 archives, selected CSV members and checksums.
+
+| Coverage | Version 2 snapshot |
+|---|---|
+| Geography and years | Illinois, 2016–2025. Counts through 2024 are revised. The 2025 counts are provisional. |
+| Degree levels | Associate, bachelor’s and master’s. |
+| STEM fields | Computing and information sciences (11), engineering (14), engineering technologies (15), biological and biomedical sciences (26), mathematics and statistics (27), and physical sciences (40). |
+| Size | 243,002 awards across 4,746 aggregate records. The directory includes 332 historical institutions. Of those, 124 reported positive awards in scope. |
+| Counting rule | Sum first-major total awards from six-digit CIP detail. Exclude subtotals. Preserve reported zeros and distinguish them from missing records. |
+
+The numbers measure degrees awarded. They do not measure enrollment, unique students, program quality or job placement. City and institution control follow each award year’s directory. Map coordinates use each college’s latest directory record in the snapshot. **About the data** explains these limits and the 2020 change in program classification.
 
 ## Local setup
 
-Node 24 and npm are recommended. Python 3.11 or newer is needed only to rebuild the data.
+The frontend uses React, Vite and Recharts. Use Node.js 24 and npm. The cleaned JSON and CSV files are included, so the dashboard can run without Python or a database.
 
 ```bash
 git clone https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard.git
 cd STEM-Pathways-Dashboard
-git switch feature/stem-dashboard
+git switch --detach c6ec97310a0e28b9c7472ced5e3333ea669f2df6
 npm ci
 npm run dev
 ```
 
-Open the URL Vite prints. The cleaned data ships with the app, so no raw download is needed for normal use. In the handover ZIP, run the commands from `project/`. After the reviewed PR merges, new work should branch from `main`.
+Open the local URL Vite prints. The pinned commit contains the Version 2 app, data and presentation files. To run the frontend checks and preview a production build:
 
 ```bash
 npm test
@@ -56,38 +61,29 @@ npm run build
 npm run preview
 ```
 
-## Rebuild and validate data
+## Reproducing the data
+
+Open the [Colab notebook](https://colab.research.google.com/github/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/1cccfa9824591d6fc0a63ca69856d1b9f9f8e579/notebooks/clean_ipeds.ipynb) in a fresh runtime and choose **Runtime → Run all**. It checks out the published pipeline, verifies source checksums and reproduces the six exports in `public/data/`.
+
+For a local rebuild, use Python 3.11 or 3.12. From the repository root, create a virtual environment with `python -m venv .venv` and activate it using `source .venv/bin/activate` on macOS/Linux or `.venv\Scripts\Activate.ps1` in Windows PowerShell. Then run:
 
 ```bash
-python -m venv .venv
-# macOS/Linux
-source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python scripts/build_data.py
 python scripts/verify_data.py
 python scripts/verify_questions.py
 python scripts/review_cip.py
-python scripts/run_notebook.py
 ```
 
-The notebook verifies the source checksums and then reproduces the six committed exports byte for byte. The in-process IPython runner executes all seven code cells and saves real outputs. A teammate should also run the shared Colab link for acceptance. Raw ZIPs stay in ignored `data/raw/`; use `--offline` on the build command to reuse them. An upstream checksum change requires an explained snapshot update and new checks, not a silent override.
+The [independent reconciliation](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c6ec97310a0e28b9c7472ced5e3333ea669f2df6/docs/qa/full-source-check.json) accounts for all 4,746 records and 243,002 awards. The 21 frontend and data tests include 1,540 combinations of field, degree level and year range.
 
-Validation includes 15 automated tests, 1,008 core filter combinations, city/control reconciliation, all 3,808 source cells, 12 source-to-live number checks and 78 live core-view filter checks. These are recorded checks, not a substitute for a counselor user test or teammate review. The build passes with a non-blocking bundle-size warning.
+## Team members
 
-## Team and ownership
+APS Data Technologies × Judson University · Team B. The table records each person’s area of responsibility. The implementation was prepared with AI assistance on the project lead’s behalf.
 
-| Person | Role | Implemented area and evidence |
+| Team member | Role | Major work |
 |---|---|---|
-| Sri Dhanush Reddy Kondapalli | Product Owner / Project Lead + Frontend | Product questions, React pages, shared filters, comparisons, export and saved selections in `src/App.jsx`, `src/data.js`, `docs/product-plan.md` |
-| Twinkle Mohan | UX/UI + Data Visualization | Charts, summaries, comparison presentation, location view and accessible tables in `src/components/`, `src/styles.css`, `docs/design.md` |
-| Yoshna Bandi | Data Engineer | Raw-source rules, annual joins, schema, crosswalk review, deterministic exports and notebook in `scripts/`, `data/`, `notebooks/` |
-| Shraddha Patel | QA & Documentation | Independent checks, browser evidence, bug ledger, user guide, demo and release documentation in `tests/`, `docs/qa/`, `docs/` |
-
-The lead combines Product Owner and Frontend. This implementation was prepared with AI assistance on the lead's behalf. The table assigns responsibility for reviewing and explaining the work; it does not claim that each person personally authored every listed change. Each role report explains the actual artifacts and the review still required.
-
-## GitHub and release process
-
-Everyone uses their own account for genuine changes or reviews. There is no need to upload four copies of the project. Follow the [team GitHub guide](docs/github-team-guide.md). One other teammate must approve the integration PR before merge. An APS administrator must confirm branch protection and ownership. Tag `v1.0` on the reviewed `main` commit only after the acceptance gates pass.
-
-The current production deployment uses source files submitted directly to the existing Vercel project. Git-triggered deployment is not yet verified. [Deployment and rollback instructions](docs/deployment.md) describe the remaining connection step and the tested production release.
+| Sri Dhanush Reddy Kondapalli | Product Owner / Project Lead and Frontend | Coordinated scope and demo feedback. Owned React navigation, shared filters, institution comparisons, exports and saved selections. |
+| Twinkle Mohan | UX/UI and Data Visualization | Owned the Figma wireframes, chart layouts, map view and accessible tables for checking exact values. |
+| Yoshna Bandi | Data Engineer | Owned the IPEDS source data, annual institution joins, cleaning notebook, reproducible exports and data validation. |
+| Shraddha Patel | QA and Documentation | Owned regression and export checks, validation records, the counselor guide and handover documentation. |
