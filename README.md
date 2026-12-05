@@ -9,8 +9,6 @@ Counselors, college advisors and education leaders can use this dashboard to exp
 | Material | What it contains |
 |---|---|
 | [Version 2 enhancements and recommendations](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c6ec97310a0e28b9c7472ced5e3333ea669f2df6/docs/reports/Version-2-Enhancements-and-Recommendations.docx) | A one-page summary of the chart, filter and data changes, graph design references and two recommended improvements. |
-| [Final presentation with voiceover](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c6ec97310a0e28b9c7472ced5e3333ea669f2df6/docs/reports/STEM-Pathways-Version-2-Narrated.pptx) | Seven narrated slides that follow a counselor’s advising question through the dashboard. Download and open in PowerPoint Slide Show to hear the narration. |
-| [Watch or download the walkthrough](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c6ec97310a0e28b9c7472ced5e3333ea669f2df6/docs/reports/STEM-Pathways-Version-2-Walkthrough.mp4) | The same presentation as a 3-minute-5-second video with audio. |
 | [Cleaning notebook on GitHub](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/1cccfa9824591d6fc0a63ca69856d1b9f9f8e579/notebooks/clean_ipeds.ipynb) | The executed notebook with the cleaning steps, row counts and verification results. |
 
 ## How to use the dashboard
@@ -53,7 +51,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL Vite prints. The pinned commit contains the Version 2 app, data and presentation files. To run the frontend checks and preview a production build:
+Open the local URL Vite prints. The pinned commit reproduces the Version 2 app and data. To run the frontend checks and preview a production build:
 
 ```bash
 npm test
