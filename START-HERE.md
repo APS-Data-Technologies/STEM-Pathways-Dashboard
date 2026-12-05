@@ -1,9 +1,5 @@
 # Start here
 
-Open https://stem-pathways-dashboard.vercel.app/ for the deployed dashboard.
+Open the [public Version 2 dashboard](https://stem-pathways-dashboard.vercel.app/) to explore Illinois STEM degrees. For a guided tour, [watch the narrated walkthrough](docs/reports/STEM-Pathways-Version-2-Walkthrough.mp4).
 
-Use `README.md` to run the project, `docs/deliverables.md` to find the handover materials and `docs/progress.md` to see which acceptance actions remain. The integration branch is `feature/stem-dashboard` and the existing review is pull request 1.
-
-In the downloadable handover package, `project/` contains source and cleaned data, while `deliverables/` contains the editable reports, user guide, demo deck and captioned backup walkthrough. Run `npm ci` and `npm run dev` inside `project/`.
-
-Each teammate reviews the area assigned to their role, makes genuine corrections under their own account and contributes a personal reflection. Do not re-upload the whole application or claim someone else's commits. The lead collects the evidence and coordinates the sponsor review.
+The [README](README.md) contains setup instructions, data sources, a worked example and the four team members’ roles. The [submission index](docs/deliverables.md) links the final presentation and report. To reproduce the data, [open the cleaning notebook in Colab](https://colab.research.google.com/github/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/1cccfa9824591d6fc0a63ca69856d1b9f9f8e579/notebooks/clean_ipeds.ipynb).
