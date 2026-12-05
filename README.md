@@ -1,20 +1,18 @@
 # STEM Pathways Dashboard
 
-On **Institutions**, select a college and compare awards across multiple STEM fields and degree levels. Field, level, city and institution type support checkbox selection throughout the dashboard. [Counselor guide](docs/user-guide.md)
+[Open the live Version 2 dashboard](https://stem-pathways-dashboard.vercel.app/) · [GitHub repository](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard)
 
+Counselors and college advisors can use this Illinois dashboard to see which institutions awarded degrees in a STEM field, compare degree levels and prepare a shortlist for a student conversation. It uses public NCES IPEDS award counts. The frontend runs on React, Vite and Recharts. A Python pipeline prepares the data.
 
-An Illinois STEM degree explorer for counselors, college advisors and education leaders. It turns public NCES IPEDS completions into field trends, institution profiles and comparisons. The app uses React, Vite and Recharts with a reproducible Python pipeline. It has no accounts, student records or database.
+## First visit
 
-**Version 2 · Advising charts and current data.** Start with the most recent five award years, change the chart scale or open a college directly from its share of awards. The [version 2 release notes](docs/advising-charts.md) cover the feedback, data refresh and checks. The existing team reports, original five answers, screenshots and demo materials document version 1.
+1. Open **Overview**. The initial view covers 2021–2025. Select **Show full history** for 2016–2025.
+2. Choose one or more STEM fields, degree levels, cities or institution controls. Start and end years define one continuous period.
+3. Select a college in the awards-share legend, or open **Institutions** and search by name. Use its field-by-degree table to compare programs within that college.
+4. Open **Compare** for up to three institutions, or **Map** to see where the matching colleges are located.
+5. Choose **Copy selection link**, **Download matching CSV** or **Print advising brief** to take the results into a meeting. On Compare, the CSV covers the selected colleges.
 
-- [Version 1 production dashboard](https://stem-pathways-dashboard.vercel.app/)
-- [User guide](docs/user-guide.md) · [Five questions and checked answers](docs/demo-answers.md)
-- [Team and role reports](docs/reports/README.md) · [Deliverables index](docs/deliverables.md)
-- [Validation evidence](docs/qa/results.md) · [Data contract](docs/data-plan-and-contract.md)
-- [Cleaning notebook](notebooks/clean_ipeds.ipynb) · [Open in Colab](https://colab.research.google.com/github/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/feature/advising-charts/notebooks/clean_ipeds.ipynb)
-- [Existing Figma wireframes](https://www.figma.com/design/Rxr9Zc3exDhzLhv19xAPYd) · [Design and interaction notes](docs/design.md)
-
-![Version 1 dashboard overview](docs/qa/stem-overview.jpg)
+[Counselor guide](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c892d05161c2ba0146bb87ee884f9028b5e3d75a/docs/user-guide.md) · [Version 2 release notes](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c892d05161c2ba0146bb87ee884f9028b5e3d75a/docs/advising-charts.md) · [Data contract](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c892d05161c2ba0146bb87ee884f9028b5e3d75a/docs/data-plan-and-contract.md) · [Design notes](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c892d05161c2ba0146bb87ee884f9028b5e3d75a/docs/design.md) · [Original project deliverables](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c892d05161c2ba0146bb87ee884f9028b5e3d75a/docs/deliverables.md)
 
 ## What people can do
 
@@ -39,6 +37,10 @@ City and control use each award year's directory. Map coordinates use the latest
 
 All six JSON/CSV exports are below 2 MB each. The official CIP crosswalk review found two moves within family 15 and none across the selected family boundaries. The app retains a classification-change warning. Award years through 2024 use revised files. NCES released provisional 2025 awards in July 2026. The source manifest identifies the exact archive member used for each year.
 
+## Data sources
+
+The [NCES IPEDS Data Center](https://nces.ed.gov/ipeds/use-the-data) supplies annual Completions files (CYYYY_A) and Institutional Characteristics directory files (HDYYYY). Awards are joined to the directory for the same year by UNITID. The [source manifest](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c892d05161c2ba0146bb87ee884f9028b5e3d75a/data/source-manifest.json) records all 20 ZIP URLs, file members and checksums. The [cleaning notebook](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c892d05161c2ba0146bb87ee884f9028b5e3d75a/notebooks/clean_ipeds.ipynb) documents how the exports are produced. City and institution control describe the award year. The map uses the most recent directory coordinates in the snapshot.
+
 ## Local setup
 
 Node 24 and npm are recommended. Python 3.11 or newer is needed only to rebuild the data.
@@ -46,12 +48,13 @@ Node 24 and npm are recommended. Python 3.11 or newer is needed only to rebuild 
 ```bash
 git clone https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard.git
 cd STEM-Pathways-Dashboard
-git switch feature/advising-charts
+# Reproduce the source snapshot used for the public Version 2 build:
+git switch --detach c892d05161c2ba0146bb87ee884f9028b5e3d75a
 npm ci
 npm run dev
 ```
 
-Open the URL Vite prints. The cleaned data ships with the app, so no raw download is needed for normal use. In the handover ZIP, run the commands from `project/`. After the reviewed PR merges, new work should branch from `main`.
+Open the URL Vite prints. The cleaned data ships with the app, so no raw download is needed for normal use. The pinned commit reproduces the submitted app. Use the reviewed main branch for subsequent development.
 
 ```bash
 npm test
@@ -74,7 +77,7 @@ python scripts/review_cip.py
 python scripts/run_notebook.py
 ```
 
-The notebook verifies the source checksums and then reproduces the six committed exports byte for byte. The in-process IPython runner executes all seven code cells and saves real outputs. A teammate should also run the shared Colab link for acceptance. Raw ZIPs stay in ignored `data/raw/`; use `--offline` on the build command to reuse them. An upstream checksum change requires an explained snapshot update and new checks, not a silent override.
+The notebook verifies the source checksums and then reproduces the six committed exports byte for byte. The in-process IPython runner executes all seven code cells and saves real outputs. Raw ZIPs stay in ignored `data/raw/`; use `--offline` on the build command to reuse them. An upstream checksum change requires an explained snapshot update and new checks, not a silent override.
 
 Version 2 reconciles all 4,746 exported award records to the source and checks 1,540 field, degree and year-range combinations. The historical QA and reports folder also contains the original version 1 review evidence.
 
@@ -91,6 +94,4 @@ The lead combines Product Owner and Frontend. This implementation was prepared w
 
 ## GitHub and release process
 
-Everyone uses their own account for genuine changes or reviews. There is no need to upload four copies of the project. Follow the [team GitHub guide](docs/github-team-guide.md). One other teammate must approve the integration PR before merge. An APS administrator must confirm branch protection and ownership. Tag `v1.0` on the reviewed `main` commit only after the acceptance gates pass.
-
-The current production deployment uses source files submitted directly to the existing Vercel project. Git-triggered deployment is not yet verified. [Deployment and rollback instructions](docs/deployment.md) describe the remaining connection step and the tested production release.
+Everyone uses their own account for genuine changes or reviews. There is no need to upload four copies of the project. Follow the [team GitHub guide](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c892d05161c2ba0146bb87ee884f9028b5e3d75a/docs/github-team-guide.md). One other teammate must approve the integration PR before merge. 
