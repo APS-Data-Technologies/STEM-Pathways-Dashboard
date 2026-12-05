@@ -1,23 +1,15 @@
-# Deliverables index
+# Final submission · STEM Pathways Dashboard
 
 | Deliverable | Location |
 |---|---|
-| Public dashboard | https://stem-pathways-dashboard.vercel.app/ |
-| Application and setup | src/ and README.md |
-| Clean JSON and CSV | public/data/ |
-| Raw-source manifest | data/source-manifest.json |
-| Cleaning notebook | notebooks/clean_ipeds.ipynb |
-| Pipeline and independent checks | scripts/ and docs/qa/ |
-| All task acceptance states | docs/progress.md and docs/task-board.csv |
-| Data contract and release review | docs/data-plan-and-contract.md; docs/data-release-review.md |
-| Five questions and checked answers | docs/demo-answers.md |
-| Team and four role reports | docs/reports/ |
-| One-page illustrated guide | docs/reports/STEM-Pathways-User-Guide.docx |
-| Editable demo slides | docs/reports/STEM-Pathways-Demo.pptx |
-| Demo run order and rehearsal | docs/demo-script.md; docs/dry-run-checklist.md |
-| Captioned backup walkthrough | docs/reports/STEM-Pathways-Backup-Walkthrough.mp4; docs/backup-walkthrough.md |
-| Individual reflection worksheets | docs/reflections/ |
-| GitHub contribution guidance | docs/github-team-guide.md |
-| Deployment, rollback and ownership | docs/deployment.md |
+| Live Version 2 dashboard | [Open the public dashboard](https://stem-pathways-dashboard.vercel.app/) |
+| GitHub repository | [APS Data Technologies / STEM Pathways Dashboard](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard) |
+| Setup, data sources, usage and team responsibilities | [Read the project README](../README.md) |
+| Version 2 enhancements, chart references and recommended improvements | [Download the Word report](reports/Version-2-Enhancements-and-Recommendations.docx) |
+| Final presentation slides with voiceover | [Download the narrated PowerPoint](reports/STEM-Pathways-Version-2-Narrated.pptx) |
+| Walkthrough video with audio | [Watch or download the MP4](reports/STEM-Pathways-Version-2-Walkthrough.mp4) |
+| Reproducible data preparation | [Open in Google Colab](https://colab.research.google.com/github/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/1cccfa9824591d6fc0a63ca69856d1b9f9f8e579/notebooks/clean_ipeds.ipynb) or [read the executed notebook](../notebooks/clean_ipeds.ipynb) |
 
-The task ledger distinguishes finished implementation, prepared materials and genuine human acceptance actions. Files are not evidence that a meeting, personal reflection, review or ownership transfer occurred.
+## Supporting materials
+
+[Source manifest](../data/source-manifest.json) · [Clean JSON and CSV](../public/data/) · [Source reconciliation](qa/full-source-check.json) · [Interactive dashboard guide](user-guide.md) · [Release notes](advising-charts.md) · [Team and role reports](reports/README.md)
