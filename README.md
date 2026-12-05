@@ -6,6 +6,8 @@ Counselors, college advisors and education leaders can use this dashboard to exp
 
 ## Final submission
 
+[Download the final PowerPoint](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/releases/download/v2-presentation/STEM-Pathways-Version-2.pptx) · [Download the recorded walkthrough with audio](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/releases/download/v2-presentation/STEM.Pathway.Dashboard.Presentation.Audio.mp4)
+
 | Material | What it contains |
 |---|---|
 | [Version 2 enhancements and recommendations](https://github.com/APS-Data-Technologies/STEM-Pathways-Dashboard/blob/c6ec97310a0e28b9c7472ced5e3333ea669f2df6/docs/reports/Version-2-Enhancements-and-Recommendations.docx) | A one-page summary of the chart, filter and data changes, graph design references and two recommended improvements. |
