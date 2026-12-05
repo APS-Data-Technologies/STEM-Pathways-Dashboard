@@ -1,4 +1,12 @@
-# Team and role reports
+# Presentations and team reports
+
+## Final Version 2 submission
+
+- [Presentation with embedded voiceover](STEM-Pathways-Version-2-Narrated.pptx)
+- [Narrated video walkthrough](STEM-Pathways-Version-2-Walkthrough.mp4)
+- [Version 2 enhancements and future recommendations](Version-2-Enhancements-and-Recommendations.docx)
+
+## Earlier project and role reports
 
 The reports describe the implemented artifacts and the review assigned to each named role. They are AI-assisted preparation on the lead’s behalf, not fabricated individual work histories.
 
@@ -8,6 +16,3 @@ The reports describe the implemented artifacts and the review assigned to each n
 - [Shraddha Patel — QA and Documentation](Role-QA-Documentation-Report.docx)
 - [Project lead team progress report](STEM-Pathways-Team-Progress-Report.docx)
 - [One-page user guide](STEM-Pathways-User-Guide.docx)
-- [Editable demo presentation](STEM-Pathways-Demo.pptx)
-
-Each person completes their own review record and reflection in docs/reflections. Use docs/progress.md for acceptance actions.
