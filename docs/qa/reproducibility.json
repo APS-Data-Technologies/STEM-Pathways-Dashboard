@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "files": {
+    "metadata.csv": "8cf1c11c2dad2e60006c2ef5e5f5394a0cc9afa8551a0a90fd277c8c96800087",
+    "completions.json": "7aa092244c8bd3ce59622a0fa11b079c203f46b873afed71f6788a0a5c2da5eb",
+    "institutions.json": "739bcaf366b465b4c23d4687e88ce12d308026ee3183f0383567190918ce5fba",
+    "metadata.json": "0e1a6c503083e60d19a1c243485927616034b89ea291c20d2ad49863c0529ad0",
+    "completions.csv": "c702626dd0981a9a2d7607caf2f879b062f181de95b6d4ecfd2c7f8da071a48f",
+    "institutions.csv": "c6a0341059cefb6dbd0a283d6fb186df1def21e9fbe1f235ca4f42b150ba788f"
+  },
+  "rows": 4746,
+  "total_awards": 243002,
+  "source_hashes_checked": 20
+}
